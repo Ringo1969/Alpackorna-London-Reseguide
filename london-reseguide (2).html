@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpackorna London Reseguide 🇬🇧</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf8f2;
+    --dark: #1a1a2e;
+    --gold: #c9a84c;
+    --red: #c0392b;
+    --navy: #1a2744;
+    --abba-purple: #6b2fa0;
+    --abba-pink: #e91e8c;
+    --hp-brown: #4a2c0a;
+    --hp-gold: #d4a017;
+    --hp-maroon: #740001;
+    --bar-teal: #0d7377;
+    --bar-lime: #14a085;
+    --food-orange: #e67e22;
+    --food-green: #27ae60;
+    --hidden-indigo: #2c3e8c;
+    --travel-blue: #1565c0;
+    --hotel-emerald: #1a6b4a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--navy);
+    padding: 28px 40px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(201,168,76,0.05) 10px, rgba(201,168,76,0.05) 11px);
+  }
+  .site-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    position: relative;
+  }
+  .site-header p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    position: relative;
+  }
+
+  /* TAB NAV */
+  .tab-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 16px 20px 0;
+    background: var(--navy);
+    border-bottom: 3px solid var(--gold);
+  }
+  .tab-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-bottom: none;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+  .tab-btn.active { color: white; }
+
+  .tab-btn[data-tab="resa"].active        { background: var(--travel-blue); }
+  .tab-btn[data-tab="boende"].active      { background: var(--hotel-emerald); }
+  .tab-btn[data-tab="abba"].active        { background: var(--abba-purple); }
+  .tab-btn[data-tab="restauranger"].active{ background: var(--food-orange); }
+  .tab-btn[data-tab="barer"].active       { background: var(--bar-teal); }
+  .tab-btn[data-tab="hidden"].active      { background: var(--hidden-indigo); }
+  .tab-btn[data-tab="harrypotter"].active { background: var(--hp-maroon); }
+
+  /* TAB CONTENT */
+  .tab-content { display: none; min-height: 60vh; }
+  .tab-content.active { display: block; }
+
+  /* ===== RESA TAB — LONDON THEME ===== */
+  #resa {
+    background: #0a0f2e;
+    padding: 0;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Union Jack background pattern */
+  #resa::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      /* Horizontal red stripe */
+      linear-gradient(to bottom, transparent 42%, rgba(200,16,46,0.18) 42%, rgba(200,16,46,0.18) 58%, transparent 58%),
+      /* Vertical red stripe */
+      linear-gradient(to right, transparent 42%, rgba(200,16,46,0.18) 42%, rgba(200,16,46,0.18) 58%, transparent 58%),
+      /* Diagonal white 1 */
+      linear-gradient(45deg, transparent 44%, rgba(255,255,255,0.04) 44%, rgba(255,255,255,0.04) 46%, transparent 46%),
+      linear-gradient(-45deg, transparent 44%, rgba(255,255,255,0.04) 44%, rgba(255,255,255,0.04) 46%, transparent 46%),
+      /* Base deep navy */
+      linear-gradient(160deg, #0a0f2e 0%, #0d1840 50%, #12204e 100%);
+    pointer-events: none;
+  }
+
+  .resa-skyline {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    height: 180px;
+    flex-shrink: 0;
+  }
+
+  .resa-content {
+    position: relative;
+    padding: 32px 40px 40px;
+    z-index: 2;
+  }
+
+  #resa h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 2;
+  }
+  #resa .subtitle {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 2;
+  }
+  #resa .union-jack-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(200,16,46,0.25);
+    border: 1px solid rgba(200,16,46,0.5);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffcdd2;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .info-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+  }
+  .info-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #ffd54f; margin-bottom: 12px; }
+  .info-card p, .info-card li { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.7; }
+  .info-card ul { padding-left: 18px; }
+  .info-card a { color: #90caf9; text-decoration: none; }
+  .info-card a:hover { color: #fff; text-decoration: underline; }
+
+  .notes-box {
+    background: rgba(255,255,255,0.08);
+    border-left: 4px solid #ffd54f;
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px;
+    margin-top: 8px;
+  }
+  .notes-box p { font-size: 0.9rem; color: rgba(255,255,255,0.75); font-style: italic; }
+  .notes-placeholder { color: rgba(255,255,255,0.4) !important; font-style: italic; }
+
+  /* ===== BOENDE TAB ===== */
+  #boende {
+    background: linear-gradient(160deg, #0a3d2b 0%, #1a6b4a 50%, #2e8b5c 100%);
+    padding: 40px;
+    color: white;
+  }
+  #boende h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #a8e6cf; margin-bottom: 8px; }
+  #boende .subtitle { color: rgba(255,255,255,0.6); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px; }
+  #boende .info-card h3 { color: #a8e6cf; }
+  #boende .info-card a { color: #7ec8a4; }
+
+  /* ===== ABBA TAB ===== */
+  #abba {
+    background: linear-gradient(135deg, #1a0033 0%, #3d0070 40%, #6b2fa0 80%, #9b1fa8 100%);
+    padding: 40px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  #abba::before {
+    content: '✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦';
+    position: absolute; top: 20px; left: 0; right: 0;
+    text-align: center; color: rgba(255,215,0,0.2); font-size: 1.5rem;
+    letter-spacing: 20px;
+  }
+  #abba h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #fce4ec; margin-bottom: 4px; }
+  #abba .subtitle { color: rgba(255,255,255,0.6); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px; }
+  #abba .info-card { background: rgba(255,255,255,0.1); border-color: rgba(233,30,140,0.4); }
+  #abba .info-card h3 { color: #f8bbd0; }
+  #abba .info-card a { color: #ce93d8; }
+
+  .abba-highlight {
+    background: linear-gradient(135deg, #e91e8c, #9c27b0);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 8px 32px rgba(233,30,140,0.3);
+  }
+  .abba-icon { font-size: 3rem; }
+  .abba-highlight h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: white; margin-bottom: 4px; }
+  .abba-highlight p { color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+
+  /* ===== RESTAURANGER TAB ===== */
+  #restauranger {
+    background: linear-gradient(160deg, #3e1a00 0%, #7d3a00 40%, #bf5f00 100%);
+    padding: 40px;
+    color: white;
+  }
+  #restauranger h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #ffcc80; margin-bottom: 8px; }
+  #restauranger .subtitle { color: rgba(255,255,255,0.6); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px; }
+  #restauranger .info-card h3 { color: #ffcc80; }
+  #restauranger .info-card a { color: #ffab40; }
+
+  .restaurant-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .restaurant-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #ffcc80; margin-bottom: 6px; }
+  .restaurant-card .tag {
+    display: inline-block;
+    background: rgba(255,204,128,0.2);
+    border: 1px solid rgba(255,204,128,0.4);
+    color: #ffcc80;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    margin-right: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .restaurant-card p { font-size: 0.88rem; color: rgba(255,255,255,0.8); line-height: 1.6; }
+  .restaurant-card a { color: #ffab40; text-decoration: none; }
+  .restaurant-card a:hover { text-decoration: underline; }
+
+  /* ===== BARER TAB ===== */
+  #barer {
+    background: linear-gradient(160deg, #003b3d 0%, #0d7377 50%, #17a589 100%);
+    padding: 40px;
+    color: white;
+  }
+  #barer h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #80cbc4; margin-bottom: 8px; }
+  #barer .subtitle { color: rgba(255,255,255,0.6); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px; }
+  .bar-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .bar-card h3 { font-family: 'Playfair Display', serif; color: #80cbc4; margin-bottom: 6px; }
+  .bar-card .tag {
+    display: inline-block;
+    background: rgba(128,203,196,0.15);
+    border: 1px solid rgba(128,203,196,0.3);
+    color: #80cbc4;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-bottom: 8px; margin-right: 4px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .bar-card p { font-size: 0.88rem; color: rgba(255,255,255,0.8); line-height: 1.6; }
+  .bar-card a { color: #4db6ac; text-decoration: none; }
+  .bar-card a:hover { text-decoration: underline; }
+  .rooftop-banner {
+    background: linear-gradient(90deg, rgba(128,203,196,0.2), rgba(128,203,196,0.05));
+    border-left: 4px solid #80cbc4;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 20px;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ===== HIDDEN GEMS TAB ===== */
+  #hidden {
+    background: linear-gradient(160deg, #0d0d2b 0%, #1a1f6b 50%, #2c3e8c 100%);
+    padding: 40px;
+    color: white;
+    position: relative;
+  }
+  #hidden::after {
+    content: '★';
+    position: absolute; right: 40px; top: 40px;
+    font-size: 8rem; color: rgba(255,255,255,0.03);
+  }
+  #hidden h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #c5cae9; margin-bottom: 8px; }
+  #hidden .subtitle { color: rgba(255,255,255,0.5); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px; }
+  .gem-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(197,202,233,0.2);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .gem-emoji { font-size: 2rem; flex-shrink: 0; margin-top: 2px; }
+  .gem-card h3 { font-family: 'Playfair Display', serif; color: #c5cae9; font-size: 1rem; margin-bottom: 6px; }
+  .gem-card p { font-size: 0.87rem; color: rgba(255,255,255,0.75); line-height: 1.65; }
+  .gem-card a { color: #9fa8da; text-decoration: none; }
+  .gem-card a:hover { text-decoration: underline; }
+
+  /* ===== HARRY POTTER TAB ===== */
+  #harrypotter {
+    background: linear-gradient(160deg, #1a0000 0%, #4a1009 40%, #740001 80%, #8b0a0a 100%);
+    padding: 40px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  #harrypotter::before {
+    content: '⚡';
+    position: absolute; right: 60px; top: 30px;
+    font-size: 10rem; opacity: 0.05;
+  }
+  #harrypotter h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #ffd700; margin-bottom: 8px; }
+  #harrypotter .subtitle { color: rgba(255,255,255,0.6); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px; }
+  #harrypotter .info-card { border-color: rgba(212,160,23,0.3); }
+  #harrypotter .info-card h3 { color: #ffd700; }
+  #harrypotter .info-card a { color: #ffd54f; }
+  #harrypotter .info-card ul li { color: rgba(255,255,255,0.85); }
+
+  .hp-warning {
+    background: linear-gradient(135deg, #b71c1c, #d32f2f);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 4px 20px rgba(183,28,28,0.4);
+  }
+  .hp-warning .icon { font-size: 2rem; }
+  .hp-warning p { font-size: 0.9rem; color: rgba(255,255,255,0.9); line-height: 1.6; }
+  .hp-warning strong { color: #ffd700; }
+
+  /* SHARED STYLES */
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin: 28px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  a { transition: color 0.2s; }
+
+  /* EDITABLE FIELDS */
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 4px;
+    transition: background 0.2s, box-shadow 0.2s;
+    cursor: text;
+  }
+  [contenteditable="true"]:hover {
+    background: rgba(255,255,255,0.08);
+  }
+  [contenteditable="true"]:focus {
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 0 0 2px rgba(201,168,76,0.5);
+    padding: 2px 6px;
+  }
+  .edit-hint {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .edit-hint::before { content: '✏️'; font-size: 0.75rem; }
+
+  .notes-box { position: relative; }
+  .notes-box [contenteditable] { min-height: 60px; display: block; }
+
+  @media (max-width: 600px) {
+    .site-header h1 { font-size: 1.8rem; }
+    #resa, #boende, #abba, #restauranger, #barer, #hidden, #harrypotter { padding: 24px 20px; }
+    .tab-btn { padding: 8px 10px; font-size: 0.7rem; }
+    .abba-highlight { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>🇬🇧 Alpackorna London Reseguide</h1>
+  <p>Er personliga guide till en perfekt resa</p>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="resa">✈️ Resa</button>
+  <button class="tab-btn" data-tab="boende">🏨 Boende</button>
+  <button class="tab-btn" data-tab="abba">💃 ABBA Voyage</button>
+  <button class="tab-btn" data-tab="restauranger">🍽️ Restauranger</button>
+  <button class="tab-btn" data-tab="barer">🍸 Barer</button>
+  <button class="tab-btn" data-tab="hidden">🔮 Hidden Pearls</button>
+  <button class="tab-btn" data-tab="harrypotter">⚡ Harry Potter</button>
+</nav>
+
+<!-- ===================== RESA ===================== -->
+<div id="resa" class="tab-content active">
+
+  <!-- London Skyline SVG illustration -->
+  <div class="resa-skyline">
+    <svg viewBox="0 0 1200 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" style="width:100%;height:100%;display:block;">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#040820"/>
+          <stop offset="100%" stop-color="#121f54"/>
+        </linearGradient>
+        <linearGradient id="stoneGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c8b87a"/>
+          <stop offset="100%" stop-color="#a09050"/>
+        </linearGradient>
+        <linearGradient id="busGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#c8102e"/>
+          <stop offset="100%" stop-color="#a00c24"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="softglow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+
+      <!-- Sky -->
+      <rect width="1200" height="180" fill="url(#skyGrad)"/>
+
+      <!-- Stars -->
+      <circle cx="50" cy="12" r="1.2" fill="white" opacity="0.7"/>
+      <circle cx="130" cy="7" r="1" fill="white" opacity="0.5"/>
+      <circle cx="210" cy="18" r="1.5" fill="white" opacity="0.6"/>
+      <circle cx="420" cy="9" r="1" fill="white" opacity="0.8"/>
+      <circle cx="560" cy="20" r="1" fill="white" opacity="0.5"/>
+      <circle cx="680" cy="7" r="1.5" fill="white" opacity="0.7"/>
+      <circle cx="780" cy="15" r="1" fill="white" opacity="0.4"/>
+      <circle cx="1000" cy="10" r="1" fill="white" opacity="0.6"/>
+      <circle cx="1090" cy="22" r="1.5" fill="white" opacity="0.5"/>
+
+      <!-- Moon -->
+      <circle cx="1130" cy="30" r="16" fill="#ffe070" opacity="0.95" filter="url(#glow)"/>
+      <circle cx="1139" cy="24" r="13" fill="#040820" opacity="0.95"/>
+
+      <!-- Thames -->
+      <rect x="0" y="155" width="1200" height="25" fill="#0d1f50" opacity="0.9"/>
+      <path d="M0 157 Q200 153 400 159 Q600 164 800 157 Q1000 151 1200 158 L1200 155 L0 155Z" fill="#162860" opacity="0.6"/>
+
+      <!-- BG buildings -->
+      <rect x="0" y="118" width="50" height="42" fill="#0b1535" opacity="0.7"/>
+      <rect x="54" y="108" width="35" height="52" fill="#0d1840" opacity="0.7"/>
+      <rect x="93" y="122" width="40" height="38" fill="#0b1535" opacity="0.7"/>
+      <rect x="1090" y="114" width="45" height="46" fill="#0b1535" opacity="0.7"/>
+      <rect x="1140" y="106" width="38" height="54" fill="#0d1840" opacity="0.7"/>
+
+      <!-- === HOUSES OF PARLIAMENT === -->
+      <rect x="58" y="94" width="228" height="66" fill="#9a7e3a"/>
+      <rect x="58" y="90" width="228" height="6" fill="#b89042"/>
+      <!-- Battlements -->
+      <rect x="60" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="71" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="82" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="93" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="104" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="115" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="126" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="137" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="148" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="159" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="170" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="181" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="192" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="203" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="214" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="225" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="236" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="247" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="265" y="83" width="7" height="9" fill="#b89042"/>
+      <rect x="276" y="83" width="7" height="9" fill="#b89042"/>
+      <!-- Gothic windows -->
+      <ellipse cx="88" cy="120" rx="5" ry="8" fill="rgba(255,210,60,0.4)" stroke="#c8a040" stroke-width="1"/>
+      <ellipse cx="106" cy="120" rx="5" ry="8" fill="rgba(255,210,60,0.4)" stroke="#c8a040" stroke-width="1"/>
+      <ellipse cx="124" cy="120" rx="5" ry="8" fill="rgba(255,210,60,0.35)" stroke="#c8a040" stroke-width="1"/>
+      <ellipse cx="142" cy="120" rx="5" ry="8" fill="rgba(255,210,60,0.4)" stroke="#c8a040" stroke-width="1"/>
+      <ellipse cx="160" cy="120" rx="5" ry="8" fill="rgba(255,210,60,0.3)" stroke="#c8a040" stroke-width="1"/>
+      <ellipse cx="178" cy="120" rx="5" ry="8" fill="rgba(255,210,60,0.3)" stroke="#c8a040" stroke-width="1"/>
+      <ellipse cx="196" cy="120" rx="5" ry="8" fill="rgba(255,210,60,0.4)" stroke="#c8a040" stroke-width="1"/>
+      <ellipse cx="214" cy="120" rx="5" ry="8" fill="rgba(255,210,60,0.4)" stroke="#c8a040" stroke-width="1"/>
+      <ellipse cx="232" cy="120" rx="5" ry="8" fill="rgba(255,210,60,0.4)" stroke="#c8a040" stroke-width="1"/>
+      <ellipse cx="250" cy="120" rx="5" ry="8" fill="rgba(255,210,60,0.35)" stroke="#c8a040" stroke-width="1"/>
+      <ellipse cx="268" cy="120" rx="5" ry="8" fill="rgba(255,210,60,0.4)" stroke="#c8a040" stroke-width="1"/>
+      <!-- Victoria Tower -->
+      <rect x="58" y="52" width="38" height="44" fill="#a8883e"/>
+      <polygon points="58,52 96,52 77,28" fill="#c09840"/>
+      <rect x="62" y="58" width="30" height="5" fill="#c8a840"/>
+      <!-- Union Jack on Victoria Tower -->
+      <line x1="77" y1="28" x2="77" y2="20" stroke="#aaa" stroke-width="1"/>
+      <rect x="77" y="20" width="12" height="8" fill="#012169"/>
+      <line x1="79" y1="20" x2="89" y2="28" stroke="white" stroke-width="1.5"/>
+      <line x1="89" y1="20" x2="79" y2="28" stroke="white" stroke-width="1.5"/>
+      <line x1="77" y1="24" x2="89" y2="24" stroke="white" stroke-width="1.5"/>
+      <line x1="83" y1="20" x2="83" y2="28" stroke="white" stroke-width="1.5"/>
+      <line x1="79" y1="20" x2="89" y2="28" stroke="#c8102e" stroke-width="0.8"/>
+      <line x1="89" y1="20" x2="79" y2="28" stroke="#c8102e" stroke-width="0.8"/>
+      <line x1="77" y1="24" x2="89" y2="24" stroke="#c8102e" stroke-width="1"/>
+      <line x1="83" y1="20" x2="83" y2="28" stroke="#c8102e" stroke-width="1"/>
+
+      <!-- === BIG BEN / ELIZABETH TOWER === -->
+      <rect x="314" y="76" width="50" height="84" fill="url(#stoneGrad)"/>
+      <rect x="314" y="76" width="50" height="4" fill="#d4b870"/>
+      <rect x="314" y="114" width="50" height="3" fill="#b8a060"/>
+      <rect x="314" y="130" width="50" height="3" fill="#b8a060"/>
+      <!-- Windows -->
+      <rect x="323" y="86" width="11" height="17" rx="5.5" fill="rgba(255,220,60,0.5)" stroke="#c8a040" stroke-width="1"/>
+      <rect x="344" y="86" width="11" height="17" rx="5.5" fill="rgba(255,220,60,0.5)" stroke="#c8a040" stroke-width="1"/>
+      <rect x="323" y="118" width="11" height="13" rx="5.5" fill="rgba(255,220,60,0.35)" stroke="#c8a040" stroke-width="1"/>
+      <rect x="344" y="118" width="11" height="13" rx="5.5" fill="rgba(255,220,60,0.35)" stroke="#c8a040" stroke-width="1"/>
+      <!-- Belfry -->
+      <rect x="309" y="63" width="60" height="15" fill="#c8a040"/>
+      <rect x="311" y="57" width="7" height="8" fill="#c8a040"/>
+      <rect x="321" y="57" width="7" height="8" fill="#c8a040"/>
+      <rect x="331" y="57" width="7" height="8" fill="#c8a040"/>
+      <rect x="341" y="57" width="7" height="8" fill="#c8a040"/>
+      <rect x="351" y="57" width="7" height="8" fill="#c8a040"/>
+      <rect x="361" y="57" width="7" height="8" fill="#c8a040"/>
+      <!-- Clock face glowing -->
+      <circle cx="339" cy="44" r="17" fill="#ffe878" filter="url(#softglow)" opacity="0.4"/>
+      <circle cx="339" cy="44" r="16" fill="#f5e060" stroke="#7a5810" stroke-width="2.5"/>
+      <circle cx="339" cy="44" r="13" fill="none" stroke="#7a5810" stroke-width="1" stroke-dasharray="2,2.5"/>
+      <!-- Hour markers -->
+      <circle cx="339" cy="30" r="1.5" fill="#2a1800"/>
+      <circle cx="353" cy="44" r="1.5" fill="#2a1800"/>
+      <circle cx="339" cy="58" r="1.5" fill="#2a1800"/>
+      <circle cx="325" cy="44" r="1.5" fill="#2a1800"/>
+      <!-- Hands -->
+      <line x1="339" y1="44" x2="339" y2="32" stroke="#1a0e00" stroke-width="3" stroke-linecap="round"/>
+      <line x1="339" y1="44" x2="348" y2="49" stroke="#1a0e00" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="339" cy="44" r="2.5" fill="#1a0e00"/>
+      <!-- Spire -->
+      <rect x="333" y="24" width="12" height="20" fill="#c8a040"/>
+      <rect x="335" y="18" width="8" height="7" fill="#d4b040"/>
+      <polygon points="339,8 334,18 344,18" fill="#e0c040"/>
+      <!-- Flag -->
+      <line x1="339" y1="8" x2="339" y2="1" stroke="#999" stroke-width="1.2"/>
+      <rect x="339" y="1" width="13" height="7" fill="#012169"/>
+      <line x1="341" y1="1" x2="352" y2="8" stroke="white" stroke-width="1.2"/>
+      <line x1="352" y1="1" x2="341" y2="8" stroke="white" stroke-width="1.2"/>
+      <line x1="339" y1="4.5" x2="352" y2="4.5" stroke="white" stroke-width="1.2"/>
+      <line x1="345.5" y1="1" x2="345.5" y2="8" stroke="white" stroke-width="1.2"/>
+      <line x1="341" y1="1" x2="352" y2="8" stroke="#c8102e" stroke-width="0.7"/>
+      <line x1="352" y1="1" x2="341" y2="8" stroke="#c8102e" stroke-width="0.7"/>
+      <line x1="339" y1="4.5" x2="352" y2="4.5" stroke="#c8102e" stroke-width="0.9"/>
+      <line x1="345.5" y1="1" x2="345.5" y2="8" stroke="#c8102e" stroke-width="0.9"/>
+
+      <!-- Westminster Bridge -->
+      <rect x="248" y="152" width="210" height="8" fill="#6a5a30"/>
+      <rect x="250" y="148" width="4" height="12" fill="#7a6a3a"/>
+      <rect x="268" y="148" width="4" height="12" fill="#7a6a3a"/>
+      <rect x="286" y="148" width="4" height="12" fill="#7a6a3a"/>
+      <rect x="304" y="148" width="4" height="12" fill="#7a6a3a"/>
+      <rect x="322" y="148" width="4" height="12" fill="#7a6a3a"/>
+      <rect x="340" y="148" width="4" height="12" fill="#7a6a3a"/>
+      <rect x="358" y="148" width="4" height="12" fill="#7a6a3a"/>
+      <rect x="376" y="148" width="4" height="12" fill="#7a6a3a"/>
+      <rect x="394" y="148" width="4" height="12" fill="#7a6a3a"/>
+      <rect x="412" y="148" width="4" height="12" fill="#7a6a3a"/>
+      <rect x="430" y="148" width="4" height="12" fill="#7a6a3a"/>
+      <rect x="448" y="148" width="4" height="12" fill="#7a6a3a"/>
+
+      <!-- Big Ben reflection -->
+      <path d="M320 158 Q339 155 358 160" stroke="rgba(255,220,60,0.2)" stroke-width="2" fill="none"/>
+
+      <!-- === RED TELEPHONE BOX === -->
+      <rect x="476" y="112" width="28" height="46" fill="#c8102e"/>
+      <rect x="478" y="102" width="24" height="12" rx="2" fill="#c8102e"/>
+      <polygon points="476,102 490,93 504,102" fill="#c8102e"/>
+      <rect x="478" y="105" width="24" height="4" fill="#f0f0f0"/>
+      <rect x="480" y="116" width="8" height="11" rx="1" fill="rgba(180,225,255,0.75)" stroke="#9a0015" stroke-width="0.8"/>
+      <rect x="492" y="116" width="8" height="11" rx="1" fill="rgba(180,225,255,0.75)" stroke="#9a0015" stroke-width="0.8"/>
+      <rect x="480" y="130" width="8" height="10" rx="1" fill="rgba(180,225,255,0.65)" stroke="#9a0015" stroke-width="0.8"/>
+      <rect x="492" y="130" width="8" height="10" rx="1" fill="rgba(180,225,255,0.65)" stroke="#9a0015" stroke-width="0.8"/>
+      <rect x="482" y="144" width="16" height="11" rx="1" fill="#8b0015"/>
+      <!-- TELEPHONE text -->
+      <text x="490" y="108" font-size="4" fill="white" text-anchor="middle" font-family="serif" letter-spacing="1">TELEPHONE</text>
+
+      <!-- === LONDON EYE === -->
+      <circle cx="800" cy="84" r="60" fill="none" stroke="rgba(180,200,240,0.7)" stroke-width="2.5"/>
+      <circle cx="800" cy="84" r="60" fill="none" stroke="rgba(140,160,210,0.3)" stroke-width="8"/>
+      <!-- Spokes -->
+      <line x1="800" y1="24" x2="800" y2="144" stroke="rgba(180,200,240,0.55)" stroke-width="1.2"/>
+      <line x1="740" y1="84" x2="860" y2="84" stroke="rgba(180,200,240,0.55)" stroke-width="1.2"/>
+      <line x1="758" y1="42" x2="842" y2="126" stroke="rgba(180,200,240,0.4)" stroke-width="1"/>
+      <line x1="758" y1="126" x2="842" y2="42" stroke="rgba(180,200,240,0.4)" stroke-width="1"/>
+      <line x1="777" y1="28" x2="823" y2="140" stroke="rgba(180,200,240,0.3)" stroke-width="1"/>
+      <line x1="777" y1="140" x2="823" y2="28" stroke="rgba(180,200,240,0.3)" stroke-width="1"/>
+      <line x1="740" y1="63" x2="860" y2="105" stroke="rgba(180,200,240,0.25)" stroke-width="0.8"/>
+      <line x1="740" y1="105" x2="860" y2="63" stroke="rgba(180,200,240,0.25)" stroke-width="0.8"/>
+      <!-- Hub -->
+      <circle cx="800" cy="84" r="7" fill="rgba(180,200,240,0.8)"/>
+      <circle cx="800" cy="84" r="4" fill="rgba(220,230,255,0.9)"/>
+      <!-- Support legs -->
+      <line x1="740" y1="144" x2="768" y2="158" stroke="rgba(150,170,220,0.8)" stroke-width="4"/>
+      <line x1="800" y1="144" x2="800" y2="158" stroke="rgba(150,170,220,0.8)" stroke-width="3"/>
+      <!-- Capsules (lit up) -->
+      <ellipse cx="800" cy="24" r="6" ry="4" fill="rgba(210,230,255,0.7)" stroke="#8090c0" stroke-width="1"/>
+      <ellipse cx="860" cy="84" r="6" ry="4" fill="rgba(210,230,255,0.7)" stroke="#8090c0" stroke-width="1"/>
+      <ellipse cx="740" cy="84" r="6" ry="4" fill="rgba(210,230,255,0.7)" stroke="#8090c0" stroke-width="1"/>
+      <ellipse cx="842" cy="42" r="6" ry="4" fill="rgba(210,230,255,0.6)" stroke="#8090c0" stroke-width="1"/>
+      <ellipse cx="758" cy="126" r="6" ry="4" fill="rgba(210,230,255,0.6)" stroke="#8090c0" stroke-width="1"/>
+      <ellipse cx="842" cy="126" r="6" ry="4" fill="rgba(210,230,255,0.6)" stroke="#8090c0" stroke-width="1"/>
+      <ellipse cx="758" cy="42" r="6" ry="4" fill="rgba(210,230,255,0.6)" stroke="#8090c0" stroke-width="1"/>
+      <ellipse cx="800" cy="144" r="6" ry="4" fill="rgba(210,230,255,0.7)" stroke="#8090c0" stroke-width="1"/>
+      <ellipse cx="823" cy="28" r="6" ry="4" fill="rgba(210,230,255,0.5)" stroke="#8090c0" stroke-width="1"/>
+      <ellipse cx="777" cy="140" r="6" ry="4" fill="rgba(210,230,255,0.5)" stroke="#8090c0" stroke-width="1"/>
+      <!-- Eye reflection in Thames -->
+      <ellipse cx="800" cy="163" rx="30" ry="5" fill="rgba(180,200,240,0.1)"/>
+
+      <!-- === RED DOUBLE-DECKER BUS === -->
+      <rect x="540" y="126" width="116" height="32" rx="4" fill="url(#busGrad)"/>
+      <rect x="542" y="106" width="112" height="22" rx="3" fill="#c8102e"/>
+      <!-- Destination board -->
+      <rect x="544" y="104" width="55" height="8" fill="#1a1a1a" rx="1"/>
+      <text x="571" y="111" font-size="5" fill="white" text-anchor="middle" font-family="Arial" letter-spacing="0.5">LONDON  BUS</text>
+      <!-- Upper deck windows -->
+      <rect x="548" y="110" width="17" height="14" rx="2" fill="rgba(180,220,255,0.8)"/>
+      <rect x="569" y="110" width="17" height="14" rx="2" fill="rgba(180,220,255,0.8)"/>
+      <rect x="590" y="110" width="17" height="14" rx="2" fill="rgba(180,220,255,0.8)"/>
+      <rect x="611" y="110" width="17" height="14" rx="2" fill="rgba(180,220,255,0.75)"/>
+      <rect x="632" y="110" width="17" height="14" rx="2" fill="rgba(180,220,255,0.75)"/>
+      <!-- Lower deck windows -->
+      <rect x="548" y="130" width="17" height="14" rx="2" fill="rgba(180,220,255,0.6)"/>
+      <rect x="569" y="130" width="17" height="14" rx="2" fill="rgba(180,220,255,0.6)"/>
+      <rect x="590" y="130" width="17" height="14" rx="2" fill="rgba(180,220,255,0.6)"/>
+      <rect x="611" y="130" width="17" height="14" rx="2" fill="rgba(180,220,255,0.6)"/>
+      <!-- Door -->
+      <rect x="634" y="126" width="18" height="32" rx="2" fill="#a00c24"/>
+      <!-- Headlight -->
+      <circle cx="543" cy="145" r="5" fill="#ffe090" opacity="0.7" filter="url(#glow)"/>
+      <!-- Wheels -->
+      <circle cx="567" cy="159" r="10" fill="#111"/>
+      <circle cx="567" cy="159" r="5" fill="#333"/>
+      <circle cx="628" cy="159" r="10" fill="#111"/>
+      <circle cx="628" cy="159" r="5" fill="#333"/>
+      <!-- Road -->
+      <rect x="480" y="157" width="320" height="3" fill="#0a1530" opacity="0.8"/>
+      <!-- Road dashes -->
+      <rect x="510" y="158.5" width="15" height="1.5" fill="rgba(255,255,100,0.3)"/>
+      <rect x="540" y="158.5" width="15" height="1.5" fill="rgba(255,255,100,0.3)"/>
+      <rect x="570" y="158.5" width="15" height="1.5" fill="rgba(255,255,100,0.3)"/>
+      <rect x="600" y="158.5" width="15" height="1.5" fill="rgba(255,255,100,0.3)"/>
+      <rect x="630" y="158.5" width="15" height="1.5" fill="rgba(255,255,100,0.3)"/>
+      <rect x="660" y="158.5" width="15" height="1.5" fill="rgba(255,255,100,0.3)"/>
+      <rect x="690" y="158.5" width="15" height="1.5" fill="rgba(255,255,100,0.3)"/>
+      <rect x="720" y="158.5" width="15" height="1.5" fill="rgba(255,255,100,0.3)"/>
+      <rect x="750" y="158.5" width="15" height="1.5" fill="rgba(255,255,100,0.3)"/>
+
+      <!-- === TOWER BRIDGE === -->
+      <rect x="1000" y="136" width="178" height="10" fill="#6a5a30"/>
+      <rect x="1002" y="130" width="178" height="8" fill="#7a6a38"/>
+      <!-- Left tower -->
+      <rect x="1005" y="80" width="34" height="60" fill="#8a7840"/>
+      <rect x="1000" y="74" width="44" height="9" fill="#9a8848"/>
+      <rect x="1003" y="68" width="38" height="8" fill="#9a8848"/>
+      <rect x="1006" y="54" width="32" height="16" fill="#8a7840"/>
+      <polygon points="1005,54 1039,54 1039,45 1022,36 1005,45" fill="#9a8848"/>
+      <!-- Right tower -->
+      <rect x="1143" y="80" width="34" height="60" fill="#8a7840"/>
+      <rect x="1138" y="74" width="44" height="9" fill="#9a8848"/>
+      <rect x="1141" y="68" width="38" height="8" fill="#9a8848"/>
+      <rect x="1144" y="54" width="32" height="16" fill="#8a7840"/>
+      <polygon points="1143,54 1177,54 1177,45 1160,36 1143,45" fill="#9a8848"/>
+      <!-- Walkway between towers -->
+      <rect x="1039" y="82" width="104" height="10" fill="#7a6a38" opacity="0.8"/>
+      <!-- Suspension cables -->
+      <path d="M1022 43 Q1080 88 1160 43" fill="none" stroke="#a09050" stroke-width="2.5"/>
+      <line x1="1039" y1="80" x2="1055" y2="136" stroke="#7a6a30" stroke-width="1.5"/>
+      <line x1="1039" y1="80" x2="1075" y2="136" stroke="#7a6a30" stroke-width="1.5"/>
+      <line x1="1039" y1="80" x2="1095" y2="136" stroke="#7a6a30" stroke-width="1.5"/>
+      <line x1="1143" y1="80" x2="1127" y2="136" stroke="#7a6a30" stroke-width="1.5"/>
+      <line x1="1143" y1="80" x2="1107" y2="136" stroke="#7a6a30" stroke-width="1.5"/>
+      <!-- Tower windows lit -->
+      <rect x="1012" y="88" width="9" height="11" rx="4.5" fill="rgba(255,210,60,0.6)"/>
+      <rect x="1025" y="88" width="9" height="11" rx="4.5" fill="rgba(255,210,60,0.6)"/>
+      <rect x="1150" y="88" width="9" height="11" rx="4.5" fill="rgba(255,210,60,0.6)"/>
+      <rect x="1163" y="88" width="9" height="11" rx="4.5" fill="rgba(255,210,60,0.6)"/>
+      <!-- Flags on towers -->
+      <line x1="1022" y1="36" x2="1022" y2="27" stroke="#aaa" stroke-width="1.2"/>
+      <rect x="1022" y="27" width="13" height="9" fill="#012169"/>
+      <line x1="1024" y1="27" x2="1035" y2="36" stroke="white" stroke-width="1.3"/>
+      <line x1="1035" y1="27" x2="1024" y2="36" stroke="white" stroke-width="1.3"/>
+      <line x1="1022" y1="31.5" x2="1035" y2="31.5" stroke="white" stroke-width="1.3"/>
+      <line x1="1028.5" y1="27" x2="1028.5" y2="36" stroke="white" stroke-width="1.3"/>
+      <line x1="1024" y1="27" x2="1035" y2="36" stroke="#c8102e" stroke-width="0.7"/>
+      <line x1="1035" y1="27" x2="1024" y2="36" stroke="#c8102e" stroke-width="0.7"/>
+      <line x1="1022" y1="31.5" x2="1035" y2="31.5" stroke="#c8102e" stroke-width="1"/>
+      <line x1="1028.5" y1="27" x2="1028.5" y2="36" stroke="#c8102e" stroke-width="1"/>
+
+      <line x1="1160" y1="36" x2="1160" y2="27" stroke="#aaa" stroke-width="1.2"/>
+      <rect x="1160" y="27" width="13" height="9" fill="#012169"/>
+      <line x1="1162" y1="27" x2="1173" y2="36" stroke="white" stroke-width="1.3"/>
+      <line x1="1173" y1="27" x2="1162" y2="36" stroke="white" stroke-width="1.3"/>
+      <line x1="1160" y1="31.5" x2="1173" y2="31.5" stroke="white" stroke-width="1.3"/>
+      <line x1="1166.5" y1="27" x2="1166.5" y2="36" stroke="white" stroke-width="1.3"/>
+      <line x1="1162" y1="27" x2="1173" y2="36" stroke="#c8102e" stroke-width="0.7"/>
+      <line x1="1173" y1="27" x2="1162" y2="36" stroke="#c8102e" stroke-width="0.7"/>
+      <line x1="1160" y1="31.5" x2="1173" y2="31.5" stroke="#c8102e" stroke-width="1"/>
+      <line x1="1166.5" y1="27" x2="1166.5" y2="36" stroke="#c8102e" stroke-width="1"/>
+
+      <!-- Ground -->
+      <rect x="0" y="155" width="520" height="4" fill="#0c1535"/>
+      <rect x="860" y="155" width="140" height="4" fill="#0c1535"/>
+    </svg>
+  </div>
+
+  <div class="resa-content">
+    <div class="union-jack-badge">🇬🇧 &nbsp;God Save the King — Vi åker till London!</div>
+    <h2>Resan till London</h2>
+    <p class="subtitle">Flyg &bull; Från flygplatsen &bull; Transport</p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>✈️ Flyginformation</h3>
+        <p class="edit-hint">Klicka på ett fält för att redigera</p>
+        <ul>
+          <li>Avresedatum: <strong contenteditable="true">___________</strong></li>
+          <li>Hemresedag: <strong contenteditable="true">___________</strong></li>
+          <li>Flygbolag: <strong contenteditable="true">___________</strong></li>
+          <li>Bokningsnr: <strong contenteditable="true">___________</strong></li>
+          <li>Avgångstid: <strong contenteditable="true">___________</strong></li>
+          <li>Ankomsttid: <strong contenteditable="true">___________</strong></li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>🚌 Från Heathrow (LHR) till Covent Garden</h3>
+        <ul>
+          <li><strong>Heathrow Express</strong> → Paddington (15 min) + Tube (Piccadilly/District) → Holborn/Covent Garden</li>
+          <li><strong>Elizabeth Line</strong> → Tottenham Court Road → gå 10 min</li>
+          <li><strong>Tube Piccadilly Line</strong> direkt till Covent Garden (ca 55 min, billigaste)</li>
+          <li><strong>Taxi/Uber:</strong> ca 45–60 min, £50–80</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>🚌 Från Gatwick (LGW) till Covent Garden</h3>
+        <ul>
+          <li><strong>Gatwick Express</strong> → London Victoria (30 min) + Tube → Covent Garden</li>
+          <li><strong>Thameslink</strong> → Farringdon (45 min) → gå/Tube</li>
+          <li>Boka <a href="https://www.gatwickexpress.com" target="_blank">gatwickexpress.com</a></li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>🚇 Oyster Card & Transport i London</h3>
+        <ul>
+          <li>Köp <strong>Oyster Card</strong> på alla tunnelbanestationer eller Heathrow</li>
+          <li>Dagsgräns: ca £7,70 (Zones 1–2) — betala aldrig mer!</li>
+          <li>Kontaktlöst bankkort fungerar lika bra</li>
+          <li>App: <a href="https://tfl.gov.uk" target="_blank">TfL Go</a> för realtidsinfo</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>📋 Att göra inför resan</h3>
+        <ul>
+          <li>☐ Boka flygbiljetter</li>
+          <li>☐ Aktivera internationellt betalkort</li>
+          <li>☐ Ladda ned TfL Go-appen</li>
+          <li>☐ Kontrollera pass (gäller till minst 6 mån)</li>
+          <li>☐ Teckna reseförsäkring</li>
+          <li>☐ Spara hotelladress offline</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="section-label">Anteckningar</p>
+    <div class="notes-box">
+      <p class="edit-hint">Klicka för att redigera</p>
+      <p contenteditable="true" class="notes-placeholder">Lägg till egna anteckningar om resan här — bokningsnummer, tider, packlista m.m.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== BOENDE ===================== -->
+<div id="boende" class="tab-content">
+  <h2>Boende på Drury Lane</h2>
+  <p class="subtitle">Westminster • Covent Garden</p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>📍 Adress & Läge</h3>
+      <p><strong>Drury Lane, Westminster/Covent Garden, London WC2B</strong></p>
+      <br>
+      <p>Utmärkt läge i hjärtat av Londons teaterkvartar. Steg från Covent Garden piazza, teatrar längs The Strand, och ett myller av restauranger och barer.</p>
+      <br>
+      <p><a href="https://maps.google.com/?q=Drury+Lane+London+WC2B" target="_blank">📌 Öppna i Google Maps</a></p>
+    </div>
+    <div class="info-card">
+      <h3>🚇 Närmaste tunnelbana</h3>
+      <ul>
+        <li><strong>Covent Garden</strong> (Piccadilly Line) — 5 min gång</li>
+        <li><strong>Holborn</strong> (Central/Piccadilly) — 7 min gång</li>
+        <li><strong>Temple</strong> (District/Circle) — 12 min gång</li>
+        <li><strong>Tottenham Court Road</strong> (Central/Elizabeth) — 10 min gång</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🏨 Hotellinfo</h3>
+      <p class="edit-hint">Klicka på ett fält för att redigera</p>
+      <ul>
+        <li>Hotell: <strong contenteditable="true">___________</strong></li>
+        <li>Check-in: <strong contenteditable="true">___________</strong></li>
+        <li>Check-out: <strong contenteditable="true">___________</strong></li>
+        <li>Bokningsnr: <strong contenteditable="true">___________</strong></li>
+        <li>Tel: <strong contenteditable="true">___________</strong></li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🌟 I närheten</h3>
+      <ul>
+        <li>Covent Garden Piazza (5 min gång)</li>
+        <li>Royal Opera House (5 min gång)</li>
+        <li>Theatre Royal Drury Lane (direkt utanför)</li>
+        <li>Somerset House (10 min gång)</li>
+        <li>The Strand & Trafalgar Square (15 min gång)</li>
+        <li>National Gallery (15 min gång)</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="section-label">Anteckningar om boendet</p>
+  <div class="notes-box">
+    <p class="edit-hint">Klicka för att redigera</p>
+    <p contenteditable="true" class="notes-placeholder">Lägg till info om hotellet — namn, ev. speciella önskemål, parkeringsinfo, frukosttider m.m.</p>
+  </div>
+</div>
+
+<!-- ===================== ABBA ===================== -->
+<div id="abba" class="tab-content">
+  <h2>ABBA Voyage 🪩</h2>
+  <p class="subtitle">14 maj · Dancefloor-biljetter · ABBA Arena</p>
+
+  <div class="abba-highlight">
+    <div class="abba-icon">🎵</div>
+    <div>
+      <h3>Den 14 maj 2026 — Ni ska se ABBAtarerna!</h3>
+      <p>Dancefloor-biljetter: allmänna ståplatser, fri rörlighet, närmast scenen. Ca 100 minuter utan paus.</p>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>📍 ABBA Arena</h3>
+      <ul>
+        <li>Adress: <a href="https://maps.google.com/?q=ABBA+Arena+Pudding+Mill+Lane+London" target="_blank">Pudding Mill Lane, London E15 2RU</a></li>
+        <li>Belägen i Queen Elizabeth Olympic Park</li>
+        <li>Närmaste station: <strong>Pudding Mill Lane (DLR)</strong></li>
+        <li>Arenan öppnar: <strong>kl 18:00</strong> (onsdagar–fredagar)</li>
+        <li>Showtid onsdag 14/5: <strong>19:45</strong> — kontrollera din biljett!</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>💃 Dancefloor — Tips!</h3>
+      <ul>
+        <li>Stå-/dansplats, <strong>general admission</strong> (inga reserverade platser)</li>
+        <li>Bästa utsikt: <strong>mitten–bak</strong> på dancefloor ger hela skyhöga projiceringarna</li>
+        <li>Kom gärna 30–60 min i förväg för bra placering</li>
+        <li>Du kan lämna och återvända till arenan under showen</li>
+        <li>Arenan är kontantfri — ta med kortet!</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🚇 Transport: Drury Lane → ABBA Arena</h3>
+      <ul>
+        <li><strong>DLR</strong>: Tube till Bank/Tower Gateway → DLR → Pudding Mill Lane (ca 40 min totalt)</li>
+        <li><strong>Tube + DLR</strong>: Central Line → Stratford → DLR → Pudding Mill Lane</li>
+        <li><strong>Buss</strong>: Direktbuss från centrala London till arenan finns — <a href="https://abbavoyage.com/plan-your-visit/getting-here/" target="_blank">se ABBA Voyage website</a></li>
+        <li>⚠️ Undvik bil — ingen parkering vid arenan</li>
+        <li>Merchandise-shop också på Pudding Mill Lane station!</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🎟️ Biljett & Praktiskt</h3>
+      <ul>
+        <li>E-biljetter skickas via mail — ha dem på mobilen</li>
+        <li>Kom minst <strong>1 timme tidigt</strong> (säkerhetskontroll)</li>
+        <li>Bagagekontroll — inga locker</li>
+        <li>Inga egna drycker tillåts (undantag: mat/dryck av medicinska skäl)</li>
+        <li>Flimrande ljuseffekter, lasrar, stroboskop används</li>
+        <li>Ålder: 6+ (Dancefloor rekommenderas 12+)</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🎤 Om showen</h3>
+      <ul>
+        <li>Ca <strong>100 minuter</strong>, inget avbrott</li>
+        <li><strong>20 låtar</strong> — hits inkl. Dancing Queen, Mamma Mia, Fernando, Voulez-Vous, Waterloo</li>
+        <li>Live 10-mannaband på scen bakom ABBAtarerna</li>
+        <li>Skapad med motion-capture-teknik (160 kameror!) av Industrial Light & Magic</li>
+        <li>Alla 4 ABBA-medlemmar medverkade i inspelningarna</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🌊 Oceanbird Lounge (tillägg)</h3>
+      <p>Vill ni uppgradera? <strong>Oceanbird Lounge</strong> ger obegränsad mat och dryck före showen. Bokas separat via ABBA Voyage website.</p>
+      <br>
+      <p><a href="https://abbavoyage.com" target="_blank">abbavoyage.com</a></p>
+    </div>
+  </div>
+
+  <p class="section-label">Era biljetter</p>
+  <div class="notes-box">
+    <p class="edit-hint">Klicka för att redigera</p>
+    <p contenteditable="true" class="notes-placeholder">Lägg till er bokningsinformation, tid och eventuella tillägg här.</p>
+  </div>
+</div>
+
+<!-- ===================== RESTAURANGER ===================== -->
+<div id="restauranger" class="tab-content">
+  <h2>Restauranger nära boendet</h2>
+  <p class="subtitle">Covent Garden • Drury Lane • West End</p>
+
+  <div class="restaurant-card">
+    <h3>🌿 Caravan Covent Garden</h3>
+    <span class="tag">På Drury Lane!</span><span class="tag">All-day</span><span class="tag">Globalt kök</span>
+    <p>Ligger bokstavligen på Drury Lane i ett fint renoverat spannmålslager (Grade II-listat). Globalt inspirerad mat från frukost till sen middag. Förmiddagsmenyn är populär, och de har en riktigt bra pre-theatre-meny (2 rätter £25, 3 rätter £29). Öppet mån–fre 08–22:30, lördag 09–22:30, söndag 10–21:30.</p>
+    <br><p><a href="https://caravanandco.com/pages/covent-garden" target="_blank">🔗 caravanandco.com</a> · 30–35 Drury Lane, WC2B 5RH</p>
+  </div>
+
+  <div class="restaurant-card">
+    <h3>🥘 Dishoom Covent Garden</h3>
+    <span class="tag">Ikonisk</span><span class="tag">Indisk</span><span class="tag">Frukost</span>
+    <p>Londons mest älskade Bombay-café med lång historia och djup känsla. Berömt för sin frukost (bacon naan roll!), black daal och irani chai. Kö kan förekomma — boka i förväg! Atmosfären är fantastisk.</p>
+    <br><p><a href="https://www.dishoom.com/covent-garden/" target="_blank">🔗 dishoom.com</a> · 12 Upper St Martin's Lane, WC2H 9FB</p>
+  </div>
+
+  <div class="restaurant-card">
+    <h3>🥩 Hawksmoor Seven Dials</h3>
+    <span class="tag">Steakhouse</span><span class="tag">Premium</span><span class="tag">Cocktails</span>
+    <p>Brittisk steakhouse-ikon — djuprostade biff från gräsbetade brittiska kor, fantastiska cocktails och en art deco-bar som är värd ett besök i sig. Perfekt för en festlig kväll. Boka i förväg!</p>
+    <br><p><a href="https://thehawksmoor.com/locations/seven-dials/" target="_blank">🔗 thehawksmoor.com</a> · 11 Langley St, WC2H 9JG</p>
+  </div>
+
+  <div class="restaurant-card">
+    <h3>🌸 Clos Maggiore</h3>
+    <span class="tag">Romantisk</span><span class="tag">Fransk</span><span class="tag">Pre-theatre</span>
+    <p>En av Londons mest romantiska restauranger — man äter under körsbärsblommande träd med twinkle lights. Fransk-provençalskt kök. Perfekt för en speciell kväll. Boka mycket i förväg!</p>
+    <br><p><a href="https://www.closmaggiore.com" target="_blank">🔗 closmaggiore.com</a> · 33 King St, WC2E 8JD</p>
+  </div>
+
+  <div class="restaurant-card">
+    <h3>🇫🇷 Boulevard Brasserie</h3>
+    <span class="tag">Fransk</span><span class="tag">Klassiker</span><span class="tag">Pre-theatre</span>
+    <p>En Covent Garden-klassiker sedan 1991. Parisisk stämning på tre snygga plan — Boeuf Bourguignon, steak tartare och Moules Marinière. Populär för pre-theatre-middag och afternoon tea.</p>
+    <br><p><a href="https://www.boulevardbrasserie.co.uk" target="_blank">🔗 boulevardbrasserie.co.uk</a> · 40 Wellington St, WC2E 7BD</p>
+  </div>
+
+  <div class="restaurant-card">
+    <h3>🇯🇵 Flesh & Buns</h3>
+    <span class="tag">Japansk Izakaya</span><span class="tag">Bao buns</span><span class="tag">Cozy</span>
+    <p>Döljer sig under Covent Garden i Seven Dials. Otroliga ångade bao buns med robata-grillade fyllningar. Obegränsade bao buns! Pre-theatre-meny finns. Omakase-alternativ för den nyfikne.</p>
+    <br><p><a href="https://www.fleshandbuns.com" target="_blank">🔗 fleshandbuns.com</a> · 41 Earlham St, WC2H 9LX</p>
+  </div>
+
+  <div class="restaurant-card">
+    <h3>🎮 inamo</h3>
+    <span class="tag">Interaktivt</span><span class="tag">Pan-Asiatisk</span><span class="tag">Kul kväll</span>
+    <p>Unikt restaurantkoncept med interaktiva bordsytor — beställ mat, spela spel och rita på bordet! Japanskt, kinesiskt och thailändskt kök. Perfekt för en annorlunda och rolig kväll. Barnvänligt.</p>
+    <br><p><a href="https://www.inamo-restaurant.com" target="_blank">🔗 inamo-restaurant.com</a> · 134-136 Shaftesbury Ave, WC2H 8HL</p>
+  </div>
+
+  <p class="section-label">Anteckningar & bokningar</p>
+  <div class="notes-box">
+    <p class="edit-hint">Klicka för att redigera</p>
+    <p contenteditable="true" class="notes-placeholder">Lägg till bokningsbekräftelser, tider och ev. önskemål här.</p>
+  </div>
+</div>
+
+<!-- ===================== BARER ===================== -->
+<div id="barer" class="tab-content">
+  <h2>Barer & Rooftops 🍹</h2>
+  <p class="subtitle">Cocktailbarer • Rooftop • Pubs</p>
+
+  <div class="rooftop-banner">
+    🏙️ <strong>Rooftop-barer</strong> — London erbjuder fantastiska utsikter. Kom gärna i god tid på kvällen, särskilt sommartid — många har begränsat antal platser!
+  </div>
+
+  <p class="section-label">☁️ Rooftop-barer</p>
+
+  <div class="bar-card">
+    <h3>🌃 AMANO Rooftop Bar — Covent Garden</h3>
+    <span class="tag">Rooftop</span><span class="tag">Cocktails</span><span class="tag">Utsikt</span>
+    <p>En av de bästa rooftop-barerna i Covent Garden — täckt terrass med utsikt mot London Eye, Big Ben och Southbank från 7:e våningen. Signaturcocktails med sällsynta ingredienser, tapas-meny. Lugnt och elegant, live DJ på torsdagar ("Skyline Sessions"). Kassafritt. 18+ efter kl 18.</p>
+    <br><p><a href="https://www.amanogroup.com/en/bars/amano-rooftop-bar-london-covent-garden" target="_blank">🔗 amanogroup.com</a> · 34–43 Russell Street, Covent Garden, WC2B 5HA</p>
+  </div>
+
+  <div class="bar-card">
+    <h3>🎡 Radio Rooftop — ME London Hotel</h3>
+    <span class="tag">Rooftop</span><span class="tag">Ikonisk utsikt</span><span class="tag">Elegant</span>
+    <p>10:e våningen på ME London Hotel vid The Strand, med triangulär arkitektonisk takdesign. Svart och guld-bar, plyschdynor, och en av Londons bästa utsikter. Signaturcocktails inkl. Ports of Oaxaca och Supa Savage. Öppet sön–ons 12–24, tor–lör 12–01:30.</p>
+    <br><p><a href="https://www.radiolondon.co.uk" target="_blank">🔗 radiolondon.co.uk</a> · ME London, 336–337 Strand, WC2R 1HA</p>
+  </div>
+
+  <div class="bar-card">
+    <h3>🗼 The Rooftop — Trafalgar St James Hotel</h3>
+    <span class="tag">Rooftop</span><span class="tag">Trafalgar Square-utsikt</span>
+    <p>Spreads over two outdoor terraces atop the iconic Trafalgar St. James hotel — utsikt mot Trafalgar Square, Big Ben och London Eye. Champagne, cocktails och europeisk mat. Utsökt att se solnedgången härifrån.</p>
+    <br><p><a href="https://www.therooftop.co.uk" target="_blank">🔗 therooftop.co.uk</a> · The Trafalgar St. James, 2 Spring Gardens, SW1A 2TS</p>
+  </div>
+
+  <div class="bar-card">
+    <h3>🎪 LSQ Rooftop — Hotel Indigo Leicester Square</h3>
+    <span class="tag">Rooftop</span><span class="tag">Art deco</span><span class="tag">Brunch</span>
+    <p>Nionde våningen med svepande utsikt mot Leicester Square och London Eye. Lekfull art deco-tema, öppen terrass med cocktails. Lördag 12–17: West End-tema brunch med bottomless Pornstar Martinis! Öppet mån–ons 12–23, tor–fre 12–24, lör 12–01, sön 12–22:30.</p>
+    <br><p><a href="https://lsqrooftop.com" target="_blank">🔗 lsqrooftop.com</a> · 9th Floor, Hotel Indigo, 1 Leicester Square, WC2H 7NA</p>
+  </div>
+
+  <div class="bar-card">
+    <h3>🌿 Marquess of Anglesey — Covent Garden</h3>
+    <span class="tag">Rooftop</span><span class="tag">British Pub</span><span class="tag">Retractable Roof</span>
+    <p>Historisk pub vid Covent Garden (uppkallad efter en marskalk som förlorade benet vid Waterloo) med ett fantastiskt rooftop med fällbart tak och fönster — perfekt oavsett väder. Utsikt över Covent Garden-skyline och Theatreland. Brittisk mat inkl. berömd lobster roll och söndagsroast.</p>
+    <br><p><a href="https://www.themarquess.co.uk" target="_blank">🔗 themarquess.co.uk</a> · 39 Bow Street, Covent Garden, WC2E 7AU</p>
+  </div>
+
+  <p class="section-label">🍸 Cocktailbarer & Pubar</p>
+
+  <div class="bar-card">
+    <h3>⚗️ The Alchemist — Covent Garden</h3>
+    <span class="tag">Cocktailbar</span><span class="tag">Populär</span>
+    <p>Välkänd cocktailbar med spektakulära och imponerande drinkar (rök, eld, showmanship!). Stor meny med allt från klassiker till magiska signaturdrinkar. Passar för en festlig kväll eller sen natt.</p>
+    <br><p><a href="https://www.thealchemist.uk.com" target="_blank">🔗 thealchemist.uk.com</a> · 2 Bow Street, Covent Garden, WC2E 7AB</p>
+  </div>
+
+  <div class="bar-card">
+    <h3>🕵️ The Mayor of Scaredy Cat Town — Hidden bar</h3>
+    <span class="tag">Hemlig bar</span><span class="tag">Speakeasy</span><span class="tag">Unik upplevelse</span>
+    <p>En av Londons roligaste hemliga barer! Gå in i The Breakfast Club-diners och be personalen om att "tala med borgmästaren". Du leds sedan in i ett dolt speakeasy-bar via ett kylskåp. Fantastiska cocktails i en underjordisk miljö.</p>
+    <br><p><a href="https://www.thebfast.com/pages/scaredy" target="_blank">🔗 thebfast.com</a> · 12–16 Artillery Lane, Spitalfields, E1 7LS (20 min med Tube)</p>
+  </div>
+
+  <p class="section-label">Anteckningar</p>
+  <div class="notes-box">
+    <p class="edit-hint">Klicka för att redigera</p>
+    <p contenteditable="true" class="notes-placeholder">Lägg till barreservationer eller tips från vänner här.</p>
+  </div>
+</div>
+
+<!-- ===================== HIDDEN PEARLS ===================== -->
+<div id="hidden" class="tab-content">
+  <h2>Hidden Pearls 💎</h2>
+  <p class="subtitle">Oväntat • Spännande • Bortom de vanliga sevärdheterna</p>
+
+  <div class="gem-card">
+    <div class="gem-emoji">🎨</div>
+    <div>
+      <h3>Sir John Soane's Museum — Lincoln's Inn Fields</h3>
+      <p>En av Londons mest häpnadsväckande hemliga museum — en labyrint av trång korridorer och rum packade med 45 000+ konstverk och artefakter. En excentrisk arkitekt byggde sitt hem som ett obegripligt konstgalleri. Fri entré. Precis nära ert boende.</p>
+      <p><a href="https://www.soane.org" target="_blank">soane.org</a> · 13 Lincoln's Inn Fields, WC2A 3BP</p>
+    </div>
+  </div>
+
+  <div class="gem-card">
+    <div class="gem-emoji">🌈</div>
+    <div>
+      <h3>Neal's Yard — Covent Garden</h3>
+      <p>En hemlig liten gränd precis nära ert boende — ett myller av färgglada byggnader, hälsokostbutiker, kaféer och apotek. En av Londons mest fotograferade dolda platser som många turister missar trots att den är centralt belägen.</p>
+      <p><a href="https://maps.google.com/?q=Neal's+Yard+London" target="_blank">📍 Neal's Yard, Seven Dials, WC2H 9DP</a></p>
+    </div>
+  </div>
+
+  <div class="gem-card">
+    <div class="gem-emoji">💡</div>
+    <div>
+      <h3>God's Own Junkyard — Walthamstow</h3>
+      <p>En neonbeyst konsthall full av hundratals lysande neonskyltar — en av Londons mest visuellt häpnadsväckande platser. Fantastiska fotomöjligheter. Beläget i East London, värt en tur.</p>
+      <p><a href="https://www.godsownjunkyard.co.uk" target="_blank">godsownjunkyard.co.uk</a> · Unit 12, Ravenswood Industrial Estate, Shernhall Street, E17</p>
+    </div>
+  </div>
+
+  <div class="gem-card">
+    <div class="gem-emoji">🎭</div>
+    <div>
+      <h3>Leake Street Arches / Waterloo Vaults — South Bank</h3>
+      <p>En fri, öppen tunnel under järnvägen vid Waterloo täckt med levande graffiti och street art. Gratis graffiti-workshops på torsdagskvällar! Nedanför finns Waterloo Vaults — ett unikt eventvenue för allt möjligt konstigt och spännande.</p>
+      <p><a href="https://leakestreetarches.london" target="_blank">leakestreetarches.london</a> · Leake Street, SE1 7NN</p>
+    </div>
+  </div>
+
+  <div class="gem-card">
+    <div class="gem-emoji">🌿</div>
+    <div>
+      <h3>Fen Court Rooftop Garden — City of London</h3>
+      <p>En gratis, allmänt tillgänglig taktradgård på 15:e våningen i ett kontorskomplex i City. Säkerhetscheck vid ingången men snabbt. Elegant med fantastiska vyer. Öppet dagtid under vardagar.</p>
+      <p><a href="https://maps.google.com/?q=Fen+Court+London" target="_blank">📍 Fen Court, EC3M 5AT</a></p>
+    </div>
+  </div>
+
+  <div class="gem-card">
+    <div class="gem-emoji">🚂</div>
+    <div>
+      <h3>Ljustunneln, King's Cross</h3>
+      <p>I King's Cross station finns en fotogenisk gångtunnel mellan King's Cross och St Pancras International täckt med ständigt skiftande LED-ljus. Gratis att besöka när du ändå passerar.</p>
+      <p><a href="https://maps.google.com/?q=Kings+Cross+Light+Tunnel+London" target="_blank">📍 1 Pancras Square, N1C 4AG</a></p>
+    </div>
+  </div>
+
+  <div class="gem-card">
+    <div class="gem-emoji">🐟</div>
+    <div>
+      <h3>Postman's Park — Nära St Paul's</h3>
+      <p>En stilla liten park gömd bland kontorsbyggnader nära St Paul's Cathedral. Innehåller "Watts Memorial to Heroic Self Sacrifice" — en vägg med enamelplattor som hedrar vanliga Londonbor som offrade sina liv för att rädda andra. Djupt gripande och nästan okänd av turister.</p>
+      <p><a href="https://maps.google.com/?q=Postman's+Park+London" target="_blank">📍 King Edward St, EC1A 7BT</a></p>
+    </div>
+  </div>
+
+  <div class="gem-card">
+    <div class="gem-emoji">🍺</div>
+    <div>
+      <h3>Dennis Severs' House — Spitalfields</h3>
+      <p>Inte ett museum — en "still life drama". Ett georgianskt radhus bevarat precis som det sett ut 1724–1914 med levende ljus, matlukt och ljud. Du vandrar igenom tid. Bokningskrävs. En av Londons absolut mest unika upplevelser.</p>
+      <p><a href="https://www.dennissevershouse.co.uk" target="_blank">dennissevershouse.co.uk</a> · 18 Folgate Street, Spitalfields, E1 6BX</p>
+    </div>
+  </div>
+
+  <div class="gem-card">
+    <div class="gem-emoji">🏰</div>
+    <div>
+      <h3>Temple — Inns of Court</h3>
+      <p>Runt hörnet från ert boende — en labyrint av medeltida gränder, trädgårdar och historiska byggnader där Londons jurister håller till. Öppet för allmänheten att vandra i. Känslan av att kliva 300 år bakåt i tiden. Temple Church (1185) är dolda pärlans pärlorna.</p>
+      <p><a href="https://maps.google.com/?q=Temple+Inns+of+Court+London" target="_blank">📍 Temple, EC4Y 7BB</a></p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== HARRY POTTER ===================== -->
+<div id="harrypotter" class="tab-content">
+  <h2>⚡ Harry Potter Studio Tour</h2>
+  <p class="subtitle">Warner Bros. Studio Tour London · Leavesden, Watford</p>
+
+  <div class="hp-warning">
+    <div class="icon">⚠️</div>
+    <p><strong>Boka i förväg!</strong> Warner Bros. Studio Tour säljer slut långt i förväg — särskilt under sommaren och skollov. Biljetter köps <em>enbart online</em>, inga biljetter säljs på plats. <strong>Boka på <a href="https://www.wbstudiotour.co.uk" target="_blank" style="color:#ffd700">wbstudiotour.co.uk</a></strong></p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>🕘 Öppettider</h3>
+      <ul>
+        <li>Öppnar: <strong>08:30</strong></li>
+        <li>Stänger: <strong>20:00</strong> (mån–fre) / <strong>22:00</strong> (helger)</li>
+        <li>Sista inträde varierar (vanligen 16–18:30)</li>
+        <li>Ingen tidsgräns inne — de flesta spenderar <strong>3–4 timmar</strong></li>
+        <li>*Kontrollera exakta tider på officiell hemsida</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🎫 Biljettbokning</h3>
+      <ul>
+        <li>Boka via: <a href="https://www.wbstudiotour.co.uk" target="_blank">wbstudiotour.co.uk</a></li>
+        <li>Tidsbiljetter — du måste välja tid</li>
+        <li>Avbokning gratis upp till 48 h före</li>
+        <li>Paketbiljetter med transport finns (se nedan)</li>
+        <li>Biljetter postas eller skickas digitalt</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🚌 Transport från Drury Lane/Covent Garden</h3>
+      <ul>
+        <li><strong>Enklast:</strong> <a href="https://www.goldentours.com" target="_blank">Golden Tours</a> — direktbuss från Victoria/Baker Street inkl. inträde (ca £90–99)</li>
+        <li><strong>Tåg:</strong> Euston → Watford Junction (20 min) → shuttle-buss (15 min)</li>
+        <li><strong>Från Drury Lane:</strong> Tube till Euston (Central Line, 10 min)</li>
+        <li>Totalt restid: ca 1 timme</li>
+        <li>Buss-paket från Victoria inkl. Harry Potter-film ombord!</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>✨ Vad ni ser</h3>
+      <ul>
+        <li>The Great Hall — äkta set från filmerna</li>
+        <li>Diagon Alley & Ollivanders</li>
+        <li>Platform 9¾ & Hogwarts Express</li>
+        <li>Forbidden Forest (19 enorma träd!)</li>
+        <li>Dumbledores kontor</li>
+        <li>Kostymerna från alla 8 filmer</li>
+        <li>Butterbeer på Backlot Café (alkoholfri)</li>
+        <li>Den fantastiska Hogwarts-miniatyrmodellen</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>💡 Tips & Tricks</h3>
+      <ul>
+        <li>Kom på <strong>en vardagsmorgon</strong> — lugnast</li>
+        <li>Köp souvenirer i butiken på plats eller vid Pudding Mill Lane</li>
+        <li>Det finns 3 kaféer + 1 restaurang inne</li>
+        <li>Rollator/rullstol: kontakta studion i förväg</li>
+        <li>Ta foton vid Gringotts Vaults — guld-effekten är häpnadsväckande</li>
+        <li>Ca 7–8 timmar door-to-door med transport</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🧙 Säsongsevenemang 2026</h3>
+      <ul>
+        <li><strong>7 maj – 7 sept 2026:</strong> Sommarsäsong — ev. speciella events</li>
+        <li><strong>9–10 juni:</strong> Speciellt event (se hemsidan)</li>
+        <li>Dark Arts (sep–nov) — spöklik Halloween-stämning</li>
+        <li>Hogwarts in the Snow (nov–jan) — vinterversion</li>
+        <li>Kolla <a href="https://www.wbstudiotour.co.uk" target="_blank">wbstudiotour.co.uk</a> för aktuellt</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="section-label">Era biljetter & bokning</p>
+  <div class="notes-box">
+    <p class="edit-hint">Klicka för att redigera</p>
+    <p contenteditable="true" class="notes-placeholder">Klistra in era bokningsbekräftelser, inträdesdag, valda tider och transportinformation här.</p>
+  </div>
+</div>
+
+<style>
+  /* SAVE BAR */
+  .save-bar {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 1000;
+  }
+  .save-btn {
+    background: var(--gold);
+    color: #1a1a2e;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.5);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .save-btn:hover { background: #e0bc6a; transform: translateY(-2px); box-shadow: 0 6px 24px rgba(201,168,76,0.6); }
+  .save-btn:active { transform: translateY(0); }
+  .save-status {
+    background: rgba(26,39,68,0.95);
+    color: white;
+    border-radius: 50px;
+    padding: 10px 18px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+    white-space: nowrap;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .save-status.visible { opacity: 1; }
+  .save-status.success { border-color: rgba(100,200,100,0.5); color: #a8e6c8; }
+  .save-status.error   { border-color: rgba(200,100,100,0.5); color: #f0a0a0; }
+  .last-saved-info {
+    position: fixed;
+    bottom: 72px;
+    right: 24px;
+    font-size: 0.7rem;
+    color: rgba(100,100,120,0.7);
+    letter-spacing: 1px;
+    text-align: right;
+  }
+</style>
+
+<!-- SAVE BAR -->
+<div class="save-bar">
+  <span class="save-status" id="saveStatus"></span>
+  <button class="save-btn" onclick="saveData()">💾 Spara</button>
+</div>
+<div class="last-saved-info" id="lastSavedInfo"></div>
+
+<script>
+  // ── Tab switching ──────────────────────────────────────────
+  const buttons = document.querySelectorAll('.tab-btn');
+  const contents = document.querySelectorAll('.tab-content');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      buttons.forEach(b => b.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(target).classList.add('active');
+    });
+  });
+
+  // ── Save / Load with localStorage ─────────────────────────
+  const STORAGE_KEY = 'alpackorna_london_guide';
+
+  function collectData() {
+    const data = {};
+    // All contenteditable elements — give each a stable key by index + text content of nearest h3 ancestor label
+    document.querySelectorAll('[contenteditable="true"]').forEach((el, i) => {
+      data['field_' + i] = el.innerHTML;
+    });
+    return data;
+  }
+
+  function saveData() {
+    try {
+      const data = collectData();
+      data._savedAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      showStatus('✓ Sparat!', 'success');
+      updateLastSaved(data._savedAt);
+    } catch(e) {
+      showStatus('⚠️ Kunde inte spara', 'error');
+    }
+  }
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      const fields = document.querySelectorAll('[contenteditable="true"]');
+      fields.forEach((el, i) => {
+        const key = 'field_' + i;
+        if (data[key] !== undefined) {
+          el.innerHTML = data[key];
+        }
+      });
+      if (data._savedAt) updateLastSaved(data._savedAt);
+    } catch(e) {
+      console.warn('Could not load saved data:', e);
+    }
+  }
+
+  function showStatus(msg, type) {
+    const el = document.getElementById('saveStatus');
+    el.textContent = msg;
+    el.className = 'save-status visible ' + (type || '');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => { el.classList.remove('visible'); }, 2800);
+  }
+
+  function updateLastSaved(iso) {
+    const el = document.getElementById('lastSavedInfo');
+    const d = new Date(iso);
+    const pad = n => String(n).padStart(2,'0');
+    el.textContent = `Senast sparat: ${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} kl ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  // Auto-save on any edit (debounced 3 s)
+  let autoSaveTimer;
+  document.addEventListener('input', () => {
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(() => {
+      saveData();
+      showStatus('✓ Autosparat', 'success');
+    }, 3000);
+  });
+
+  // Load on page open
+  window.addEventListener('DOMContentLoaded', loadData);
+</script>
+
+</body>
+</html>
